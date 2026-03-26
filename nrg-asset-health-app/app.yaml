@@ -1,0 +1,25 @@
+command:
+  - "python"
+  - "-m"
+  - "uvicorn"
+  - "app:app"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "8000"
+
+env:
+  - name: CATALOG
+    value: "ardemo_classic_dnubtw_catalog"
+  - name: SCHEMA
+    value: "nrg_asset_health"
+  - name: SCHEMA_GOLD
+    value: "nrg_asset_health_gold"
+  - name: WAREHOUSE_ID
+    value: "115ac536f6a2927c"
+
+resources:
+  - name: sql-warehouse
+    sql_warehouse:
+      id: "115ac536f6a2927c"
+      permission: CAN_USE
