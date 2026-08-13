@@ -10,7 +10,7 @@
 
 # COMMAND ----------
 
-CATALOG = "ardemo_classic_dnubtw_catalog"
+CATALOG = "classic_stable_paco_catalog"
 SCHEMA_BRONZE = "nrg_asset_health_bronze"
 SCHEMA_SILVER = "nrg_asset_health_silver"
 

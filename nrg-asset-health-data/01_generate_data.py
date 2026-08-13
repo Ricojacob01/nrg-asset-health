@@ -11,7 +11,7 @@
 
 # COMMAND ----------
 
-CATALOG = "ardemo_classic_dnubtw_catalog"
+CATALOG = "classic_stable_paco_catalog"
 SCHEMA = "nrg_asset_health"
 
 # Catalog already exists in the workspace, just use it
@@ -719,3 +719,33 @@ print("-" * 55)
 print(f"{'TOTAL':<30} {total:>15,}")
 print("=" * 55)
 print(f"\nAll tables written to {CATALOG}.{SCHEMA}")
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## 6. Service Requests (empty source table)
+# MAGIC
+# MAGIC Consumed by bronze -> silver -> gold and written to by the deployed app.
+# MAGIC Starts empty; `request_id` is a generated identity column so the app can
+# MAGIC INSERT without supplying it. The app populates rows live via its UI.
+
+# COMMAND ----------
+
+spark.sql(f"""
+CREATE TABLE IF NOT EXISTS {CATALOG}.{SCHEMA}.service_requests (
+  request_id       BIGINT GENERATED ALWAYS AS IDENTITY,
+  asset_id         STRING,
+  request_type     STRING,
+  priority         STRING,
+  description      STRING,
+  status           STRING,
+  assigned_to      STRING,
+  created_at       TIMESTAMP,
+  updated_at       TIMESTAMP,
+  completed_at     TIMESTAMP,
+  resolution_notes STRING
+) USING DELTA
+""")
+
+sr_count = spark.table(f"{CATALOG}.{SCHEMA}.service_requests").count()
+print(f"service_requests table ready: {sr_count} rows")

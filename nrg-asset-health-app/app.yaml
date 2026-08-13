@@ -10,16 +10,16 @@ command:
 
 env:
   - name: CATALOG
-    value: "ardemo_classic_dnubtw_catalog"
+    value: "classic_stable_paco_catalog"
   - name: SCHEMA
     value: "nrg_asset_health"
   - name: SCHEMA_GOLD
     value: "nrg_asset_health_gold"
   - name: WAREHOUSE_ID
-    value: "115ac536f6a2927c"
+    value: "18479908b6be4949"
 
 resources:
   - name: sql-warehouse
     sql_warehouse:
-      id: "115ac536f6a2927c"
+      id: "18479908b6be4949"
       permission: CAN_USE
